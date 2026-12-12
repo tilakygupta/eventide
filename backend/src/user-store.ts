@@ -48,3 +48,18 @@ export async function findUserByEmail(
 
   return rows[0] ?? null;
 }
+
+type AuthUserRow = RowDataPacket & {
+  id: number;
+  role: "user" | "admin";
+};
+
+export async function findUserById(id: number) {
+  const [rows] = await pool.execute<AuthUserRow[]>(
+    "SELECT id, role FROM users WHERE id = ?",
+    [id],
+  );
+
+  const user = rows[0];
+  return user ? { id: user.id, role: user.role } : null;
+}
