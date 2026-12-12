@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { api } from "../lib/api";
+import AdminEvents from "../components/AdminEvents";
+
 
 type User = {
   id: number;
@@ -52,7 +54,7 @@ const buttonClass =
 export default function HomePage() {
   const [session, setSession] = useState<Session | null>(null);
   const [mode, setMode] = useState<"login" | "register">("login");
-  const [tab, setTab] = useState<"events" | "bookings">("events");
+  const [tab, setTab] = useState<"events" | "bookings" | "admin">("events");
   const [events, setEvents] = useState<EventItem[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [quantities, setQuantities] = useState<Record<number, string>>({});
@@ -275,9 +277,32 @@ export default function HomePage() {
               >
                 My bookings
               </button>
+
+              {session.user.role === "admin" && (
+                <button
+                  type="button"
+                  aria-pressed={tab === "admin"}
+                  disabled={busy}
+                  className="rounded-lg border bg-white px-4 py-2 aria-pressed:border-indigo-700 aria-pressed:text-indigo-800"
+                  onClick={() => {
+                    void run(async () => {
+                      await loadEvents(session.token);
+                      setTab("admin");
+                    });
+                  }}
+                >
+                  Manage events
+                </button>
+              )}
             </nav>
 
-            {tab === "events" ? (
+            {tab === "admin" && session.user.role === "admin" ? (
+              <AdminEvents
+                token={session.token}
+                events={events}
+                onRefresh={() => loadEvents(session.token)}
+              />
+            ) : tab === "events" ? (
               <section className="space-y-5">
                 <div className="rounded-2xl bg-indigo-950 px-6 py-8 text-white">
                   <h1 className="text-3xl font-bold">Discover upcoming events</h1>
