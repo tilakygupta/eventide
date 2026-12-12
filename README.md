@@ -151,3 +151,8 @@ Use a disposable future event priced at ₹499 with five seats. Use a regular ac
 | Remove the event as admin | Event disappears from discovery and the booking remains in history |
 | Try two simultaneous bookings for an event with one remaining seat | One booking succeeds and the available count reaches zero |
 
+## My AI Usage
+
+I used ChatGPT to plan the implementation, generate code and test examples,
+troubleshoot setup, and draft documentation. Its suggestions helped structure
+the work and identify edge cases such as repeated cancellation.
