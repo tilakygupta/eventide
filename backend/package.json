@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --experimental-strip-types --test test/health.test.ts test/register.test.ts test/login.test.ts test/auth.test.ts test/events.test.ts",
+    "test": "node --experimental-strip-types --test test/health.test.ts test/register.test.ts test/login.test.ts test/auth.test.ts test/events.test.ts test/event-list.test.ts",
     "dev": "node --experimental-strip-types --env-file=.env --watch src/server.ts"
   },
   "keywords": [],
