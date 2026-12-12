@@ -1,5 +1,8 @@
 import { createApp } from "./app.ts";
-import { createUser, findUserByEmail } from "./user-store.ts";
+import { createUser, findUserByEmail, findUserById } from "./user-store.ts";
+import { createAuth } from "./auth.ts";
+import { createEventRouter } from "./event-routes.ts";
+import { createEvent } from "./event-store.ts";
 
 const jwtSecret = process.env.JWT_SECRET;
 
@@ -8,6 +11,8 @@ if (!jwtSecret || jwtSecret.length < 32) {
 }
 
 const app = createApp({ createUser, findUserByEmail }, jwtSecret);
+const auth = createAuth(jwtSecret, findUserById);
+app.use("/api/events", createEventRouter(auth, createEvent));
 const port = 5000;
 
 app.listen(port, "127.0.0.1", () => {
