@@ -1,0 +1,160 @@
+
+> backend@1.0.0 test
+> node --experimental-strip-types --test test/health.test.ts test/register.test.ts test/login.test.ts test/auth.test.ts test/events.test.ts test/event-list.test.ts test/event-admin.test.ts test/bookings.test.ts
+
+TAP version 13
+# (node:58776) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects missing or invalid tokens
+ok 1 - rejects missing or invalid tokens
+  ---
+  duration_ms: 58.6095
+  ...
+# Subtest: rejects a valid token for a user who no longer exists
+ok 2 - rejects a valid token for a user who no longer exists
+  ---
+  duration_ms: 15.0791
+  ...
+# Subtest: denies a regular user and allows an admin
+ok 3 - denies a regular user and allows an admin
+  ---
+  duration_ms: 19.123
+  ...
+# (node:49216) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: requires login to read bookings
+ok 4 - requires login to read bookings
+  ---
+  duration_ms: 58.3361
+  ...
+# Subtest: books tickets for the user identified by their token
+ok 5 - books tickets for the user identified by their token
+  ---
+  duration_ms: 70.0337
+  ...
+# Subtest: rejects invalid quantities and insufficient seats
+ok 6 - rejects invalid quantities and insufficient seats
+  ---
+  duration_ms: 47.1893
+  ...
+# Subtest: returns the authenticated user's booking history
+ok 7 - returns the authenticated user's booking history
+  ---
+  duration_ms: 7.8792
+  ...
+# Subtest: allows only the owner to cancel and rejects an unavailable cancellation
+ok 8 - allows only the owner to cancel and rejects an unavailable cancellation
+  ---
+  duration_ms: 24.0679
+  ...
+# (node:35560) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: requires admin access for event changes
+ok 9 - requires admin access for event changes
+  ---
+  duration_ms: 116.4772
+  ...
+# Subtest: updates event details and rejects a duplicate code
+ok 10 - updates event details and rejects a duplicate code
+  ---
+  duration_ms: 18.8014
+  ...
+# Subtest: removes an existing event and returns 404 for a missing one
+ok 11 - removes an existing event and returns 404 for a missing one
+  ---
+  duration_ms: 15.3656
+  ...
+# Subtest: adds seats and rejects an invalid quantity
+ok 12 - adds seats and rejects an invalid quantity
+  ---
+  duration_ms: 17.161
+  ...
+# (node:60504) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: requires login to list events
+ok 13 - requires login to list events
+  ---
+  duration_ms: 74.1913
+  ...
+# Subtest: lets a regular user list upcoming events
+ok 14 - lets a regular user list upcoming events
+  ---
+  duration_ms: 14.6891
+  ...
+# Subtest: passes trimmed search filters to the event store
+ok 15 - passes trimmed search filters to the event store
+  ---
+  duration_ms: 8.955
+  ...
+# Subtest: rejects reversed ranges and invalid calendar dates
+ok 16 - rejects reversed ranges and invalid calendar dates
+  ---
+  duration_ms: 20.4162
+  ...
+# (node:57152) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: requires a token to create an event
+ok 17 - requires a token to create an event
+  ---
+  duration_ms: 102.1903
+  ...
+# Subtest: rejects event creation by a regular user
+ok 18 - rejects event creation by a regular user
+  ---
+  duration_ms: 18.6022
+  ...
+# Subtest: creates an event for an admin
+ok 19 - creates an event for an admin
+  ---
+  duration_ms: 11.8529
+  ...
+# Subtest: rejects invalid data and duplicate event codes
+ok 20 - rejects invalid data and duplicate event codes
+  ---
+  duration_ms: 17.3289
+  ...
+# (node:39384) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: GET /api/health returns the Eventide API status
+ok 21 - GET /api/health returns the Eventide API status
+  ---
+  duration_ms: 54.6429
+  ...
+# (node:18016) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: logs in and returns a signed token
+ok 22 - logs in and returns a signed token
+  ---
+  duration_ms: 127.3573
+  ...
+# Subtest: returns 401 for a wrong password or an unknown email
+ok 23 - returns 401 for a wrong password or an unknown email
+  ---
+  duration_ms: 13.8108
+  ...
+# (node:23496) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registers a user and stores a password hash
+ok 24 - registers a user and stores a password hash
+  ---
+  duration_ms: 281.8597
+  ...
+# Subtest: rejects invalid input before writing to the database
+ok 25 - rejects invalid input before writing to the database
+  ---
+  duration_ms: 7.6338
+  ...
+# Subtest: returns 409 when the email is already registered
+ok 26 - returns 409 when the email is already registered
+  ---
+  duration_ms: 91.3143
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1348.3553
