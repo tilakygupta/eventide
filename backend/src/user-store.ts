@@ -1,5 +1,6 @@
-import type { ResultSetHeader } from "mysql2";
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { pool } from "./db.ts";
+
 
 export async function createUser(
   name: string,
@@ -25,4 +26,25 @@ export async function createUser(
 
     throw error;
   }
+}
+
+export type LoginUser = {
+  id: number;
+  name: string;
+  email: string;
+  role: "user" | "admin";
+  password_hash: string;
+};
+
+export async function findUserByEmail(
+  email: string,
+): Promise<LoginUser | null> {
+  const [rows] = await pool.execute<(RowDataPacket & LoginUser)[]>(
+    `SELECT id, name, email, role, password_hash
+     FROM users
+     WHERE email = ?`,
+    [email],
+  );
+
+  return rows[0] ?? null;
 }
