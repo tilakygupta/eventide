@@ -1,0 +1,8 @@
+import { createApp } from "./app.ts";
+
+const app = createApp();
+const port = 5000;
+
+app.listen(port, "127.0.0.1", () => {
+    console.log(`Eventide API running at http://127.0.0.1:${port}`);
+});
