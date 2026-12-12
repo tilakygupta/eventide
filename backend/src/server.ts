@@ -11,6 +11,8 @@ import {
   deleteEvent,
   addSeats,
 } from "./event-store.ts";
+import { createBookingRouter } from "./booking-routes.ts";
+import { bookTickets, listMyBookings, cancelBooking } from "./booking-store.ts";
 
 const jwtSecret = process.env.JWT_SECRET;
 
@@ -26,6 +28,14 @@ app.use("/api/events", createEventReadRouter(auth.authenticate, listEvents));
 app.use(
   "/api/events",
   createEventAdminRouter(auth, { updateEvent, deleteEvent, addSeats }),
+);
+app.use(
+  "/api",
+  createBookingRouter(auth.authenticate, {
+    bookTickets,
+    listMyBookings,
+    cancelBooking,
+  }),
 );
 
 const port = 5000;
